@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a walk | Noodle's Canine Rescue IOM</title>
+    <meta name="description" content="Out walking in a search area? Tell Noodle's Canine Rescue which zones you walked and saw nothing.">
+    <!-- Demo search pages are kept out of search engines. Remove noindex only for a real, published search. -->
+    <meta name="robots" content="noindex, nofollow" id="robots-meta">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/css/add-walk.css">
+    <style>
+        .nav-link { transition: color 0.2s ease; }
+        .nav-link:hover { color: #C62828; }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-700">
+
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex items-center gap-x-3">
+                    <img src="/ncr-logo-sm.png" alt="Noodle’s Canine Rescue Logo" class="h-10 w-auto">
+                    <div>
+                        <div class="font-semibold text-lg tracking-tight text-[#4A1C6B]">Noodle’s Canine Rescue</div>
+                        <div class="text-[9px] text-gray-500 -mt-1">ISLE OF MAN • CHARITY NO. 1387</div>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-x-7 text-sm font-medium">
+                    <a href="/" class="nav-link text-gray-700">Home</a>
+                    <a href="/about" class="nav-link text-gray-700">About Us</a>
+                    <a href="/k9-first-aid" class="nav-link text-gray-700">K9 First Aid</a>
+                    <a href="/report-missing-dog" class="nav-link text-gray-700">Report Missing Dog</a>
+                    <a href="/news" class="nav-link text-gray-700">News &amp; Updates</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <a href="/volunteer" class="px-5 py-2 text-sm font-semibold rounded-2xl bg-[#C62828] text-white hover:bg-[#a81f1f] transition-colors">
+                        Volunteer Today
+                    </a>
+                    <button id="burger-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-5 py-4 flex flex-col gap-y-2 text-sm font-medium">
+                <a href="/" class="py-2 text-gray-700">Home</a>
+                <a href="/about" class="py-2 text-gray-700">About Us</a>
+                <a href="/k9-first-aid" class="py-2 text-gray-700">K9 First Aid</a>
+                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
+                <a href="/news" class="py-2 text-gray-700">News &amp; Updates</a>
+                <div class="pt-3 border-t">
+                    <a href="/volunteer" class="py-2 text-[#C62828] font-semibold">Volunteer Today</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        burgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = burgerBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                burgerBtn.querySelector('i').classList.add('fa-bars');
+                burgerBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+    </script>
+
+    <main class="bg-[#F8F5F2]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-5 py-8 sm:py-12">
+
+            <!-- Shown when the search is not found or is no longer active -->
+            <div id="search-unavailable" class="hidden bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 text-center">
+                <h1 class="text-3xl font-semibold text-[#4A1C6B]">No active search to add a walk to</h1>
+                <p class="mt-3 text-gray-600">This search is not open for walk reports. If you have seen a missing dog, please <a href="/report-missing-dog" class="text-[#C62828] font-semibold underline">report it here</a>.</p>
+                <p class="mt-6"><a href="/" class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-[#4A1C6B] text-white font-semibold rounded-2xl">Back to home</a></p>
+            </div>
+
+            <div id="search-content" class="hidden">
+                <div id="demo-banner" class="hidden mb-5 rounded-2xl border-2 border-dashed border-[#C62828] bg-white px-4 py-3 text-[#C62828] font-semibold text-center">
+                    DEMO search, not a real missing dog. This page is for testing only.
+                </div>
+
+                <!-- Dog info -->
+                <section class="bg-white rounded-3xl border border-gray-200 p-5 sm:p-8" aria-labelledby="dog-heading">
+                    <div class="text-[#C62828] text-xs font-semibold tracking-widest mb-2">ADD A WALK</div>
+                    <h1 id="dog-heading" class="text-3xl sm:text-4xl tracking-tight text-[#4A1C6B] font-semibold">Walked in the search area?</h1>
+                    <dl class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div class="rounded-2xl bg-[#F8F5F2] px-4 py-3">
+                            <dt class="text-gray-500">Dog</dt>
+                            <dd id="dog-name" class="font-semibold text-[#1A1A2E]"></dd>
+                        </div>
+                        <div class="rounded-2xl bg-[#F8F5F2] px-4 py-3">
+                            <dt class="text-gray-500">Search area</dt>
+                            <dd id="area-name" class="font-semibold text-[#1A1A2E]"></dd>
+                        </div>
+                        <div class="rounded-2xl bg-[#F8F5F2] px-4 py-3">
+                            <dt class="text-gray-500">Last seen</dt>
+                            <dd id="last-seen" class="font-semibold text-[#1A1A2E]"></dd>
+                        </div>
+                    </dl>
+                    <p id="dog-description" class="mt-4 text-gray-600"></p>
+                    <p class="mt-3 text-gray-600">You do not need to have seen the dog. If you walked in the search area and saw nothing, telling us where you walked helps the team see which areas have been covered.</p>
+                </section>
+
+                <!-- The map, built into the page under the dog's info -->
+                <section class="mt-5 bg-white rounded-3xl border border-gray-200 p-4 sm:p-6" aria-labelledby="map-heading">
+                    <h2 id="map-heading" class="text-xl sm:text-2xl font-semibold text-[#4A1C6B]">1. Tap the zones you walked</h2>
+                    <p class="mt-1 text-sm text-gray-600">Tap a zone on the map to select it. Tap it again to unselect it. You can pick more than one.</p>
+                    <div class="mt-4 relative rounded-2xl overflow-hidden border border-gray-200">
+                        <div id="walk-map" role="application" aria-label="Map of the search area divided into zones. Tap a zone to select it."></div>
+                        <p id="map-loading" class="absolute inset-0 flex items-center justify-center text-sm text-gray-500 bg-[#F8F5F2]">Loading the map...</p>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600">
+                        <span class="inline-flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border-2 border-[#4A1C6B] bg-[#4A1C6B]/10"></span>Not selected</span>
+                        <span class="inline-flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border-2 border-[#C62828] bg-[#C62828]/50"></span>Selected</span>
+                    </div>
+                    <p id="zone-summary" class="mt-3 text-sm font-medium text-[#1A1A2E]" aria-live="polite">No zones selected yet.</p>
+                    <p id="zone-error" class="hidden mt-2 text-sm font-semibold text-[#C62828]" role="alert">Please tap at least one zone on the map that you walked.</p>
+                </section>
+
+                <!-- Walk details -->
+                <section class="mt-5 bg-white rounded-3xl border border-gray-200 p-5 sm:p-8" aria-labelledby="form-heading">
+                    <h2 id="form-heading" class="text-xl sm:text-2xl font-semibold text-[#4A1C6B]">2. Tell us about your walk</h2>
+
+                    <form id="add-walk-form" name="add-walk" method="POST" action="/add-walk-thanks" data-netlify="true" netlify-honeypot="bot-field" novalidate class="mt-5 space-y-5">
+                        <input type="hidden" name="form-name" value="add-walk">
+                        <input type="hidden" name="search" id="field-search" value="">
+                        <input type="hidden" name="search-title" id="field-search-title" value="">
+                        <input type="hidden" name="zones" id="field-zones" value="">
+                        <input type="hidden" name="walk-type" value="Public walk, unverified">
+                        <p class="ncr-hp" aria-hidden="true">
+                            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="block text-sm font-medium">Date of your walk
+                                <input type="date" name="walk-date" id="walk-date" required class="mt-1 w-full min-h-[44px] rounded-xl border border-gray-300 px-4 py-2.5 bg-white">
+                            </label>
+                            <label class="block text-sm font-medium">Rough time of your walk
+                                <input type="time" name="walk-time" id="walk-time" class="mt-1 w-full min-h-[44px] rounded-xl border border-gray-300 px-4 py-2.5 bg-white">
+                            </label>
+                        </div>
+
+                        <div>
+                            <label for="notes" class="block text-sm font-medium">Notes (optional)</label>
+                            <textarea name="notes" id="notes" rows="3" maxlength="300" placeholder="For example: walked the top path, dog off lead, nothing seen" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-2.5"></textarea>
+                            <p class="mt-1 text-xs text-gray-500"><span id="notes-count">0</span>/300 characters</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium">First name</label>
+                                <input type="text" name="first-name" id="first-name" required maxlength="60" autocomplete="given-name" class="mt-1 w-full min-h-[44px] rounded-xl border border-gray-300 px-4 py-2.5">
+                                <p id="first-name-error" class="hidden mt-1 text-sm font-semibold text-[#C62828]" role="alert">Please enter your first name.</p>
+                            </div>
+                            <div>
+                                <label for="contact-number" class="block text-sm font-medium">Contact number</label>
+                                <input type="tel" name="contact-number" id="contact-number" required autocomplete="tel" inputmode="tel" placeholder="For example 07624 123456" class="mt-1 w-full min-h-[44px] rounded-xl border border-gray-300 px-4 py-2.5">
+                                <p id="contact-number-error" class="hidden mt-1 text-sm font-semibold text-[#C62828]" role="alert">Please enter a UK or Isle of Man phone number, for example 07624 123456 or 01624 123456.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-[#F8F5F2] p-4 text-sm text-gray-600">
+                            <h3 class="font-semibold text-[#4A1C6B] mb-1">How we use your details</h3>
+                            <p>Noodle’s Canine Rescue (Isle of Man charity no. 1387) asks for your first name and contact number only so a search coordinator can call you back about your walk if needed. Your details are deleted 30 days after the search closes. They are never shared or published. Walks reported by the public are marked as unverified and do not count as trained volunteer coverage. We hold this information under Isle of Man data protection law.</p>
+                        </div>
+
+                        <div>
+                            <label class="flex items-start gap-3 text-sm cursor-pointer">
+                                <input type="checkbox" name="consent" id="consent" value="yes" required class="mt-0.5 w-6 h-6 shrink-0 accent-[#4A1C6B]">
+                                <span class="py-0.5">I agree that Noodle’s Canine Rescue may keep my first name and contact number for this search, as described above.</span>
+                            </label>
+                            <p id="consent-error" class="hidden mt-1 text-sm font-semibold text-[#C62828]" role="alert">Please tick the box to agree before sending.</p>
+                        </div>
+
+                        <p id="form-error" class="hidden text-sm font-semibold text-[#C62828]" role="alert"></p>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-8 py-3 bg-[#C62828] hover:bg-[#a81f1f] text-white font-semibold rounded-2xl transition-colors">Send my walk</button>
+                        <p class="text-sm text-gray-600">Seen the dog? Please do not wait for this form. Call <a href="tel:+447624464682" class="text-[#C62828] font-semibold underline">07624 464682</a> now.</p>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1A1A2E] text-white/70 py-10 text-sm">
+        <div class="max-w-6xl mx-auto px-5 text-center">
+            <img loading="lazy" src="/ncr-logo-sm.png" alt="NCR Logo" class="h-8 w-auto mx-auto mb-4">
+            <div>Noodle’s Canine Rescue IOM • Charity No. 1387</div>
+            <div class="text-xs mt-2">K. Quayle • G. Bell • <a href="tel:+447624464682" class="hover:text-white">07624 464682</a> • <a href="mailto:noodlescaninerescue@gmail.com" class="hover:text-white">noodlescaninerescue@gmail.com</a></div>
+            <div class="text-xs mt-3"><a href="https://ncr-lokator-production-52c0.up.railway.app/login" class="hover:text-white">Team login</a></div>
+        </div>
+    </footer>
+
+    <script src="/vendor/leaflet/leaflet.js" defer></script>
+    <script src="/js/add-walk.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Add a walk page: map built into the page, zone styling. */
+#walk-map { height: 420px; width: 100%; background: #e8e4df; z-index: 0; }
+@media (min-width: 640px) { #walk-map { height: 520px; } }
+#walk-map .leaflet-interactive { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#walk-map .leaflet-interactive:focus { outline: none; }
+.zone-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #1A1A2E;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 0;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff;
+  pointer-events: none;
+}
+.zone-label::before { display: none; }
+.zone-label-selected { color: #fff; text-shadow: 0 0 3px #7a1414, 0 0 3px #7a1414; }
+/* Honeypot: kept off screen for people, left in the page for spam bots. */
+.ncr-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
