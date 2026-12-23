@@ -3,7 +3,7 @@
   "searches": [
     {
       "slug": "demo-archallagan",
-      "active": true,
+      "active": false,
       "demo": true,
       "title": "Demo search, not a real missing dog",
       "dog_name": "Demo dog",
