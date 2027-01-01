@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Thank you for adding your walk | Noodle's Canine Rescue IOM</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .nav-link { transition: color 0.2s ease; }
+        .nav-link:hover { color: #C62828; }
+    </style>
+</head>
+<body class="bg-white font-sans text-gray-700 flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex items-center gap-x-3">
+                    <img src="/ncr-logo-sm.png" alt="Noodle’s Canine Rescue Logo" class="h-10 w-auto">
+                    <div>
+                        <div class="font-semibold text-lg tracking-tight text-[#4A1C6B]">Noodle’s Canine Rescue</div>
+                        <div class="text-[9px] text-gray-500 -mt-1">ISLE OF MAN • CHARITY NO. 1387</div>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center gap-x-7 text-sm font-medium">
+                    <a href="/" class="nav-link text-gray-700">Home</a>
+                    <a href="/about" class="nav-link text-gray-700">About Us</a>
+                    <a href="/k9-first-aid" class="nav-link text-gray-700">K9 First Aid</a>
+                    <a href="/report-missing-dog" class="nav-link text-gray-700">Report Missing Dog</a>
+                    <a href="/news" class="nav-link text-gray-700">News &amp; Updates</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <a href="/volunteer" class="px-5 py-2 text-sm font-semibold rounded-2xl bg-[#C62828] text-white hover:bg-[#a81f1f] transition-colors">
+                        Volunteer Today
+                    </a>
+                    <button id="burger-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-5 py-4 flex flex-col gap-y-2 text-sm font-medium">
+                <a href="/" class="py-2 text-gray-700">Home</a>
+                <a href="/about" class="py-2 text-gray-700">About Us</a>
+                <a href="/k9-first-aid" class="py-2 text-gray-700">K9 First Aid</a>
+                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
+                <a href="/news" class="py-2 text-gray-700">News &amp; Updates</a>
+                <div class="pt-3 border-t">
+                    <a href="/volunteer" class="py-2 text-[#C62828] font-semibold">Volunteer Today</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        burgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = burgerBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                burgerBtn.querySelector('i').classList.add('fa-bars');
+                burgerBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+    </script>
+
+    <main class="bg-[#F8F5F2] flex-1">
+        <div class="max-w-2xl mx-auto px-4 sm:px-5 py-12 sm:py-16">
+            <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-10 text-center">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#4A1C6B]/10 flex items-center justify-center text-[#4A1C6B] text-2xl"><i class="fa-solid fa-check"></i></div>
+                <h1 class="mt-5 text-3xl sm:text-4xl tracking-tight text-[#4A1C6B] font-semibold">Thank you for adding your walk</h1>
+                <p class="mt-4 text-gray-600">Your walk has been sent to the search team. Knowing where people have walked and seen nothing helps build the bigger picture of the search.</p>
+
+                <div class="mt-8 rounded-2xl border-2 border-[#C62828] p-5">
+                    <p class="text-xl font-semibold text-[#C62828]">If you do see the dog, call us now</p>
+                    <a href="tel:+447624464682" class="mt-4 inline-flex items-center justify-center min-h-[44px] px-8 py-3 bg-[#C62828] hover:bg-[#a81f1f] text-white font-semibold rounded-2xl transition-colors"><i class="fa-solid fa-phone mr-2"></i>07624 464682</a>
+                    <p class="mt-3 text-sm text-gray-600">Or <a href="/report-missing-dog" class="text-[#C62828] font-semibold underline">report a sighting online</a>.</p>
+                </div>
+
+                <p class="mt-8 text-sm text-gray-500">Your first name and contact number are deleted 30 days after the search closes and are never shared or published.</p>
+                <p class="mt-6"><a href="/" class="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-[#4A1C6B] text-[#4A1C6B] font-semibold rounded-2xl hover:bg-[#4A1C6B] hover:text-white transition-colors">Back to home</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1A1A2E] text-white/70 py-10 text-sm">
+        <div class="max-w-6xl mx-auto px-5 text-center">
+            <img loading="lazy" src="/ncr-logo-sm.png" alt="NCR Logo" class="h-8 w-auto mx-auto mb-4">
+            <div>Noodle’s Canine Rescue IOM • Charity No. 1387</div>
+            <div class="text-xs mt-2">K. Quayle • G. Bell • <a href="tel:+447624464682" class="hover:text-white">07624 464682</a> • <a href="mailto:noodlescaninerescue@gmail.com" class="hover:text-white">noodlescaninerescue@gmail.com</a></div>
+            <div class="text-xs mt-3"><a href="https://ncr-lokator-production-52c0.up.railway.app/login" class="hover:text-white">Team login</a></div>
+        </div>
+    </footer>
+</body>
+</html>

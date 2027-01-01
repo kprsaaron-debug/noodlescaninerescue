@@ -1,0 +1,35 @@
+/* Add a walk: 3D cinematic map controls. */
+#map-controls[hidden] { display: none; }
+.map3d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  border: 2px solid #4A1C6B;
+  background: #fff;
+  color: #4A1C6B;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.map3d-btn[hidden] { display: none; }
+.map3d-btn:hover { background: #F8F5F2; }
+.map3d-btn:focus-visible { outline: 3px solid #C62828; outline-offset: 2px; }
+.map3d-btn-skip { background: #C62828; border-color: #C62828; color: #fff; }
+.map3d-btn-skip:hover { background: #a81f1f; }
+#map-frame.is-flying { cursor: pointer; }
+#walk-map .maplibregl-canvas { outline: none; }
+#walk-map .maplibregl-ctrl-attrib { font-size: 10px; }
+.zone-label-3d {
+  color: #1A1A2E;
+  font-weight: 700;
+  font-size: 13px;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 6px #fff;
+  pointer-events: none;
+}
+.zone-label-3d.zone-label-selected { color: #fff; text-shadow: 0 0 3px #7a1414, 0 0 3px #7a1414, 0 0 5px #7a1414; }
+#legend-area[hidden] { display: none; }
+.legend-area-swatch { border-bottom: 4px solid #4A1C6B; box-shadow: inset 0 -1.5px 0 #fff, inset 0 1.5px 0 #fff; background: transparent; }
+.zone-labels-3d { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.zone-label-3d { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1; }

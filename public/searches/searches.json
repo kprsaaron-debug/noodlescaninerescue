@@ -1,0 +1,16 @@
+{
+  "_comment": "Active searches for the public 'Add a walk' feature. A search shows its 'Add a walk' button on the home page and News page only while \"active\" is true. Set \"active\" to false when the search closes. Each search needs public/searches/<slug>/area.geojson and zones.geojson (built with tools/zones/build-zones.js).",
+  "searches": [
+    {
+      "slug": "demo-archallagan",
+      "active": true,
+      "demo": true,
+      "title": "Demo search, not a real missing dog",
+      "dog_name": "Demo dog",
+      "dog_description": "Placeholder details for testing the Add a walk page. This is not a real missing dog and nobody needs to search.",
+      "area_name": "Archallagan Plantation",
+      "last_seen": "Not applicable (demo)",
+      "started": "2026-12-22"
+    }
+  ]
+}
