@@ -25,75 +25,72 @@
         .nav-link { transition: color 0.2s ease; }
         .nav-link:hover { color: #C62828; }
     </style>
+    <script>document.documentElement.classList.add('ncr-js');</script>
+    <link rel="stylesheet" href="/cinematic.css">
 </head>
 <body class="bg-white font-sans text-gray-700">
 
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-5">
-            <div class="flex justify-between items-center h-20">
-                <a href="/" class="flex items-center gap-x-3">
-                    <img src="/ncr-logo-sm.png" alt="Noodle’s Canine Rescue Logo" class="h-10 w-auto">
-                    <div>
-                        <div class="font-semibold text-lg tracking-tight text-[#4A1C6B]">Noodle’s Canine Rescue</div>
-                        <div class="text-[9px] text-gray-500 -mt-1">ISLE OF MAN • CHARITY NO. 1387</div>
+    <nav class="ncr-nav border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between gap-3 min-h-16 py-2.5 lg:h-20 lg:py-0">
+                <a href="/" class="flex items-center gap-x-3 min-w-0">
+                    <img src="/ncr-logo-sm.png" alt="Noodle’s Canine Rescue Logo" class="h-11 w-auto shrink-0">
+                    <div class="min-w-0">
+                        <div class="font-semibold text-[17px] sm:text-xl leading-snug tracking-tight text-[#4A1C6B]">Noodle’s Canine Rescue</div>
+                        <div class="text-[10px] leading-tight text-gray-500">Isle of Man • Charity No. 1387</div>
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center gap-x-7 text-sm font-medium">
+                <div class="hidden lg:flex items-center gap-x-6 text-sm font-medium whitespace-nowrap">
                     <a href="/" class="nav-link text-gray-700">Home</a>
                     <a href="/about" class="nav-link text-[#4A1C6B] font-semibold">About Us</a>
+                    <a href="/drone-team" class="nav-link text-gray-700">Drone Team</a>
                     <a href="/k9-first-aid" class="nav-link text-gray-700">K9 First Aid</a>
-                    <a href="/report-missing-dog" class="nav-link text-gray-700">Report Missing Dog</a>
                     <a href="/news" class="nav-link text-gray-700">News &amp; Updates</a>
                 </div>
 
-                <div class="flex items-center gap-x-3">
-                    <a href="/volunteer" class="px-5 py-2 text-sm font-semibold rounded-2xl bg-[#C62828] text-white hover:bg-[#a81f1f] transition-colors">
-                        Volunteer Today
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer"
+                       class="hidden xl:inline-flex items-center whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-full bg-[#F8F5F2] border border-[#4A1C6B]/25 text-[#4A1C6B] hover:bg-[#4A1C6B] hover:text-white transition-colors">
+                        Donate
                     </a>
-                    <button id="burger-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600">
+                    <a href="/volunteer" class="hidden lg:inline-flex items-center whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-full border border-[#4A1C6B] text-[#4A1C6B] hover:bg-[#4A1C6B] hover:text-white transition-colors">
+                        Volunteer
+                    </a>
+                    <a href="/report-missing-dog"
+                       class="ncr-btn-report inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 text-sm font-semibold rounded-full bg-[#C62828] text-white hover:bg-[#a81f1f]">
+                        <span class="sm:hidden">Report</span>
+                        <span class="hidden sm:inline">Report Missing Dog</span>
+                    </a>
+
+                    <button id="burger-btn" type="button" class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-[#4A1C6B]" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
-            <div class="px-5 py-4 flex flex-col gap-y-2 text-sm font-medium">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
+            <div class="px-6 py-4 flex flex-col gap-y-2 text-sm font-medium">
                 <a href="/" class="py-2 text-gray-700">Home</a>
                 <a href="/about" class="py-2 text-[#4A1C6B] font-semibold">About Us</a>
+                <a href="/drone-team" class="py-2 text-gray-700">Drone Team</a>
                 <a href="/k9-first-aid" class="py-2 text-gray-700">K9 First Aid</a>
-                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
                 <a href="/news" class="py-2 text-gray-700">News &amp; Updates</a>
-                <div class="pt-3 border-t">
-                    <a href="/volunteer" class="py-2 text-[#C62828] font-semibold">Volunteer Today</a>
+                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
+                <div class="pt-3 mt-1 border-t border-gray-100 flex flex-col gap-y-2.5">
+                    <a href="/volunteer" class="py-2 text-[#4A1C6B] font-semibold">Volunteer Today</a>
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer" class="py-2 text-[#4A1C6B] font-semibold">Donate to the Drone Appeal</a>
+                    <a href="/report-missing-dog" class="py-2 text-[#C62828] font-semibold">Report Missing Dog</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <script>
-        const burgerBtn = document.getElementById('burger-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        burgerBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = burgerBtn.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                burgerBtn.querySelector('i').classList.add('fa-bars');
-                burgerBtn.querySelector('i').classList.remove('fa-times');
-            });
-        });
-    </script>
-
-    <div class="bg-[#F8F5F2] py-14">
+    <div class="ncr-page-banner text-white py-14">
         <div class="max-w-4xl mx-auto px-5 text-center">
-            <h1 class="text-5xl tracking-tighter text-[#4A1C6B] font-semibold mb-4">About Us</h1>
-            <p class="text-lg text-gray-600">Isle of Man’s dedicated canine search and rescue charity • Charity No. 1387</p>
+            <h1 class="text-5xl tracking-tighter text-white font-semibold mb-4">About Us</h1>
+            <p class="text-lg text-white/85">Isle of Man’s dedicated canine search and rescue charity • Charity No. 1387</p>
         </div>
     </div>
 
@@ -103,8 +100,8 @@
             <h2 class="text-3xl font-semibold text-[#4A1C6B]">Our Story</h2>
             <p>Noodle’s Canine Rescue began in June 2025 when a group of passionate volunteers came together after a dog named Elvis had been missing for five weeks. Recognising the need for a more coordinated, technology-enabled response to missing dog incidents on the Island, the team formed with a clear mission: to bring lost dogs home faster using a thermal drone, thermal handheld cameras, systematic ground searches, 4g wildlife cameras and trained scent dogs.</p>
             <p>Named after <strong>Noodle</strong>, our own young collie who is currently in scent discrimination training, the organisation has grown rapidly from a grassroots volunteer effort into an officially registered Isle of Man charity (No. 1387) on 4 June 2026. We have handled 82 missing dog reports, 37 of which were active searches and 45 of which were advice only.</p>
-            <figure class="mt-8 max-w-sm">
-                <img loading="lazy" src="/noodle.jpg" alt="Noodle, the black and white collie the charity is named after, sitting on grass." class="w-full h-auto rounded-2xl" width="1200" height="1600">
+            <figure class="mt-8 max-w-sm ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/noodle.jpg" alt="Noodle, the black and white collie the charity is named after, sitting on grass." class="w-full h-auto ncr-parallax-img" width="1200" height="1600"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
 
@@ -139,12 +136,12 @@
             <p>Key capabilities include rapid deployment for night searches, large-area coverage that would take ground teams many hours, and real-time coordination with ground and scent dog teams via radio. Pilots are trained in CAA-equivalent regulations, thermal image interpretation specific to canine detection, search grid planning, and safe flying in the unique Manx environment.</p>
             <p class="mt-4"><a href="/drone-team" class="inline-flex items-center text-[#C62828] font-semibold hover:underline">Learn more about our NCR Drone Team →</a></p>
             <div class="mt-8 grid md:grid-cols-2 gap-8 items-start">
-                <figure>
-                    <img loading="lazy" src="/drone-over-moor.jpg" alt="The team drone flying low over a moorland gate and heather." class="w-full h-auto rounded-2xl" width="1600" height="900">
+                <figure class="ncr-reveal">
+                    <div class="ncr-parallax-wrap"><img loading="lazy" src="/drone-over-moor.jpg" alt="The team drone flying low over a moorland gate and heather." class="w-full h-auto ncr-parallax-img" width="1600" height="900"></div>
                     <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
                 </figure>
-                <figure>
-                    <img loading="lazy" src="/thermal-daylight.jpg" alt="Side-by-side thermal and daylight drone views of a dog in grass." class="w-full h-auto rounded-2xl" width="1600" height="654">
+                <figure class="ncr-reveal">
+                    <div class="ncr-parallax-wrap"><img loading="lazy" src="/thermal-daylight.jpg" alt="Side-by-side thermal and daylight drone views of a dog in grass." class="w-full h-auto ncr-parallax-img" width="1600" height="654"></div>
                     <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
                 </figure>
             </div>
@@ -156,8 +153,8 @@
             <h3 class="text-2xl font-semibold mt-8">Dog Handling &amp; Scent Dogs</h3>
             <p>Our Dog Handling team is just starting out, working with a training scent dog to provide precise location capability, especially in dense cover or when visual/thermal detection is limited. The team is <strong>Noodle</strong>, currently, our 18-month-old collie who is currently undergoing scent discrimination training to become a fully qualified search dog for the organisation.</p>
             <p>Handlers are experienced in working dog training, welfare and integration with drone and ground assets. Scent dogs will add a vital layer of capability, able to detect and follow scent in conditions where technology alone may be challenged, while always operating with the highest standards of animal welfare. We will also be looking to expand our canine scent discrimination team once we have built and proven the training packs with real world searches.</p>
-            <figure class="mt-8 max-w-lg">
-                <img loading="lazy" src="/dog-handler-stream.jpg" alt="A Noodle’s Canine Rescue dog handler walking a rocky stream." class="w-full h-auto rounded-2xl" width="1200" height="1600">
+            <figure class="mt-8 max-w-lg ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/dog-handler-stream.jpg" alt="A Noodle’s Canine Rescue dog handler walking a rocky stream." class="w-full h-auto ncr-parallax-img" width="1200" height="1600"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
 
@@ -183,5 +180,6 @@
             <div class="text-xs mt-3"><a href="https://ncr-lokator-production-52c0.up.railway.app/login" class="hover:text-white">Team login</a></div>
         </div>
     </footer>
+    <script defer src="/cinematic.js"></script>
 </body>
 </html>
