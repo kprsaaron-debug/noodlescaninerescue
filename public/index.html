@@ -51,10 +51,12 @@
         .nav-link:hover { color: #C62828; }
         .hero-bg { background-size: cover; background-position: center; }
     </style>
+    <script>document.documentElement.classList.add('ncr-js');</script>
+    <link rel="stylesheet" href="/cinematic.css">
 </head>
 <body class="bg-white font-sans text-gray-700">
 
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <nav class="ncr-nav border-b border-gray-100 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between gap-3 min-h-16 py-2.5 lg:h-20 lg:py-0">
                 <a href="/" class="flex items-center gap-x-3 min-w-0">
@@ -66,93 +68,93 @@
                 </a>
 
                 <div class="hidden lg:flex items-center gap-x-6 text-sm font-medium whitespace-nowrap">
-                    <a href="/" class="nav-link text-gray-700">Home</a>
+                    <a href="/" class="nav-link text-[#4A1C6B] font-semibold">Home</a>
                     <a href="/about" class="nav-link text-gray-700">About Us</a>
+                    <a href="/drone-team" class="nav-link text-gray-700">Drone Team</a>
                     <a href="/k9-first-aid" class="nav-link text-gray-700">K9 First Aid</a>
-                    <a href="/report-missing-dog" class="nav-link text-gray-700">Report Missing Dog</a>
                     <a href="/news" class="nav-link text-gray-700">News &amp; Updates</a>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <a href="/volunteer" class="hidden lg:inline-flex items-center whitespace-nowrap px-5 py-2.5 text-sm font-semibold rounded-full border border-[#4A1C6B] text-[#4A1C6B] hover:bg-[#4A1C6B] hover:text-white transition-colors">
-                        Volunteer Today
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer"
+                       class="hidden xl:inline-flex items-center whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-full bg-[#F8F5F2] border border-[#4A1C6B]/25 text-[#4A1C6B] hover:bg-[#4A1C6B] hover:text-white transition-colors">
+                        Donate
+                    </a>
+                    <a href="/volunteer" class="hidden lg:inline-flex items-center whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-full border border-[#4A1C6B] text-[#4A1C6B] hover:bg-[#4A1C6B] hover:text-white transition-colors">
+                        Volunteer
                     </a>
                     <a href="/report-missing-dog"
-                       class="inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 text-sm font-semibold rounded-full bg-[#C62828] text-white hover:bg-[#a81f1f] transition-colors">
+                       class="ncr-btn-report inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 text-sm font-semibold rounded-full bg-[#C62828] text-white hover:bg-[#a81f1f]">
                         <span class="sm:hidden">Report</span>
                         <span class="hidden sm:inline">Report Missing Dog</span>
                     </a>
 
-                    <button id="burger-btn" class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-[#4A1C6B]" aria-label="Open menu">
+                    <button id="burger-btn" type="button" class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-[#4A1C6B]" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
-            <div class="px-6 py-4 flex flex-col gap-y-3 text-sm font-medium">
-                <a href="/" class="py-2 text-gray-700">Home</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100">
+            <div class="px-6 py-4 flex flex-col gap-y-2 text-sm font-medium">
+                <a href="/" class="py-2 text-[#4A1C6B] font-semibold">Home</a>
                 <a href="/about" class="py-2 text-gray-700">About Us</a>
+                <a href="/drone-team" class="py-2 text-gray-700">Drone Team</a>
                 <a href="/k9-first-aid" class="py-2 text-gray-700">K9 First Aid</a>
-                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
                 <a href="/news" class="py-2 text-gray-700">News &amp; Updates</a>
-                <div class="pt-3 border-t flex flex-col gap-y-3">
+                <a href="/report-missing-dog" class="py-2 text-gray-700">Report Missing Dog</a>
+                <div class="pt-3 mt-1 border-t border-gray-100 flex flex-col gap-y-2.5">
                     <a href="/volunteer" class="py-2 text-[#4A1C6B] font-semibold">Volunteer Today</a>
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer" class="py-2 text-[#4A1C6B] font-semibold">Donate to the Drone Appeal</a>
                     <a href="/report-missing-dog" class="py-2 text-[#C62828] font-semibold">Report Missing Dog</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <script>
-        const burgerBtn = document.getElementById('burger-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        burgerBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = burgerBtn.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                burgerBtn.querySelector('i').classList.add('fa-bars');
-                burgerBtn.querySelector('i').classList.remove('fa-times');
-            });
-        });
-    </script>
+    <header id="hero-3d-stage" data-hero-mode="poster-initial" class="ncr-hero min-h-[680px] sm:h-[100dvh] sm:max-h-[900px] flex items-center">
+        <img src="/hero-poster.jpg" alt="" aria-hidden="true" class="ncr-hero-poster" width="1440" height="860" fetchpriority="high">
+        <div class="ncr-hero-canvas-wrap" aria-hidden="true"></div>
+        <div class="ncr-hero-scrim" aria-hidden="true"></div>
 
-    <header class="hero-bg h-[100dvh] min-h-[640px] flex items-center relative"
-            style="background: linear-gradient(rgba(74, 28, 107, 0.82), rgba(74, 28, 107, 0.72)), url('/hero-bg.jpg'); background-size: cover; background-position: center;">
-        <div class="max-w-5xl mx-auto px-6 text-white">
+        <div class="ncr-hero-content max-w-6xl mx-auto px-6 py-14 sm:py-20 text-white w-full">
             <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-x-2 bg-white/90 text-[#4A1C6B] text-xs font-semibold tracking-[1.5px] px-4 py-1.5 rounded-3xl mb-6">
+                <div class="inline-flex items-center gap-x-2 bg-white/95 text-[#4A1C6B] text-xs font-semibold tracking-[1.5px] px-4 py-1.5 rounded-3xl mb-6 shadow-sm">
                     <div class="w-2 h-2 bg-[#C62828] rounded-full animate-pulse"></div>
                     OFFICIALLY REGISTERED CHARITY NO. 1387
                 </div>
 
-                <h1 class="text-6xl md:text-7xl font-semibold tracking-tighter leading-[0.95] mb-6">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tighter leading-[0.96] mb-6 drop-shadow-sm">
                     Finding missing dogs.<br>
-                    <span class="text-white/90">Reuniting families.</span>
+                    <span class="text-[#F8E6CF]">Reuniting families.</span>
                 </h1>
 
-                <p class="max-w-md text-xl text-white/90 mb-10">
+                <p class="max-w-xl text-lg sm:text-xl text-white/90 mb-10 leading-relaxed">
                     Isle of Man’s dedicated canine search and rescue charity. We bring lost dogs home faster using a thermal drone, thermal handheld cameras, systematic ground searches, 4G wildlife cameras and trained scent dogs.
                 </p>
 
-                <div class="flex flex-col sm:flex-row gap-4">
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3.5 sm:gap-4">
                     <a href="/report-missing-dog"
-                       class="inline-flex items-center justify-center px-8 py-4 bg-white text-[#4A1C6B] font-semibold rounded-3xl text-lg hover:bg-gray-100 transition-all">
+                       class="ncr-btn-report inline-flex items-center justify-center px-8 py-4 bg-[#C62828] hover:bg-[#a81f1f] text-white font-semibold rounded-3xl text-lg">
                         Report a Missing Dog
                     </a>
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer"
+                       class="ncr-btn-donate inline-flex items-center justify-center px-8 py-4 bg-[#F8F5F2] hover:bg-white text-[#4A1C6B] font-semibold rounded-3xl text-lg">
+                        Donate
+                    </a>
                     <a href="/volunteer"
-                       class="inline-flex items-center justify-center px-8 py-4 border border-white/70 hover:bg-white/10 text-white font-semibold rounded-3xl text-lg transition-all">
+                       class="inline-flex items-center justify-center px-7 py-4 border border-white/65 hover:bg-white/10 text-white font-semibold rounded-3xl text-lg transition-colors">
                         Volunteer Today
                     </a>
                 </div>
             </div>
         </div>
+
+        <button type="button" class="ncr-motion-toggle hidden" aria-pressed="false" aria-label="Pause 3D landscape backdrop">
+            <i class="fa-solid fa-pause text-[11px]" aria-hidden="true"></i>
+            <span data-motion-label>Pause backdrop</span>
+        </button>
     </header>
 
     <div class="bg-[#4A1C6B] py-4">
@@ -170,24 +172,24 @@
         </div>
     </div>
 
-    <section class="max-w-6xl mx-auto px-6 py-16">
+    <section class="max-w-6xl mx-auto px-6 py-16 ncr-reveal">
         <div class="grid md:grid-cols-4 gap-6">
-            <a href="/about" class="group block p-6 border border-gray-200 rounded-3xl hover:border-[#4A1C6B] transition-colors">
+            <a href="/about" class="ncr-card group block p-6 bg-white border border-gray-200 rounded-3xl hover:border-[#4A1C6B]">
                 <div class="text-[#4A1C6B] mb-3"><i class="fa-solid fa-info-circle text-3xl"></i></div>
                 <div class="font-semibold text-xl mb-1 group-hover:text-[#4A1C6B]">About Us</div>
                 <div class="text-sm text-gray-600">Isle of Man’s dedicated canine search and rescue charity. Our story, mission, teams and training standards.</div>
             </a>
-            <a href="/k9-first-aid" class="group block p-6 border border-gray-200 rounded-3xl hover:border-[#4A1C6B] transition-colors">
+            <a href="/k9-first-aid" class="ncr-card group block p-6 bg-white border border-gray-200 rounded-3xl hover:border-[#4A1C6B]">
                 <div class="text-[#4A1C6B] mb-3"><i class="fa-solid fa-first-aid text-3xl"></i></div>
                 <div class="font-semibold text-xl mb-1 group-hover:text-[#4A1C6B]">Canine First Aid Training</div>
                 <div class="text-sm text-gray-600">Professional Level 2 &amp; Level 3 VTQ courses delivered by a qualified instructor from Noodle’s Canine Rescue.</div>
             </a>
-            <a href="/report-missing-dog" class="group block p-6 border border-gray-200 rounded-3xl hover:border-[#C62828] transition-colors">
+            <a href="/report-missing-dog" class="ncr-card group block p-6 bg-white border border-gray-200 rounded-3xl hover:border-[#C62828]">
                 <div class="text-[#C62828] mb-3"><i class="fa-solid fa-exclamation-triangle text-3xl"></i></div>
                 <div class="font-semibold text-xl mb-1 group-hover:text-[#C62828]">Report a Missing Dog</div>
                 <div class="text-sm text-gray-600">Report a missing dog immediately for response from our drone, ground and scent teams.</div>
             </a>
-            <a href="/news" class="group block p-6 border border-gray-200 rounded-3xl hover:border-[#4A1C6B] transition-colors">
+            <a href="/news" class="ncr-card group block p-6 bg-white border border-gray-200 rounded-3xl hover:border-[#4A1C6B]">
                 <div class="text-[#4A1C6B] mb-3"><i class="fa-solid fa-newspaper text-3xl"></i></div>
                 <div class="font-semibold text-xl mb-1 group-hover:text-[#4A1C6B]">News &amp; Updates</div>
                 <div class="text-sm text-gray-600">Latest searches, charity milestones and community updates.</div>
@@ -195,7 +197,7 @@
         </div>
     </section>
 
-    <section class="bg-[#F8F5F2] py-16">
+    <section class="bg-[#F8F5F2] py-16 ncr-reveal">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-12">
                 <div class="text-[#C62828] text-sm font-semibold tracking-widest mb-2">OUR TEAMS</div>
@@ -203,7 +205,7 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                <div class="ncr-card bg-white rounded-3xl p-8 border border-gray-100">
                     <div class="w-12 h-12 bg-[#4A1C6B]/10 rounded-2xl flex items-center justify-center mb-6">
                         <img loading="lazy" src="/drone-silhouette.png" alt="Thermal search drone silhouette" class="w-10 h-10 object-contain">
                     </div>
@@ -211,7 +213,7 @@
                     <p class="text-gray-600">Our Drone Team operates a professional-grade thermal imaging drone, the DJI Matrice 4T, capable of detecting heat signatures from significant distances, even in dense woodland, coastal areas or complete darkness. Between 28 May 2025 and 8 November 2026 the drone was deployed on 21 of the 39 searches we logged (54%, just over half).</p>
                 </div>
 
-                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                <div class="ncr-card bg-white rounded-3xl p-8 border border-gray-100">
                     <div class="w-12 h-12 bg-[#4A1C6B]/10 rounded-2xl flex items-center justify-center mb-6">
                         <i class="fa-solid fa-users text-3xl text-[#4A1C6B]"></i>
                     </div>
@@ -219,7 +221,7 @@
                     <p class="text-gray-600">Systematic physical searches on foot using proven search patterns, navigation, terrain assessment and radio discipline across coastal paths, plantations, ravines and boggy moorland. Works in close coordination with drone intelligence.</p>
                 </div>
 
-                <div class="bg-white rounded-3xl p-8 border border-gray-100">
+                <div class="ncr-card bg-white rounded-3xl p-8 border border-gray-100">
                     <div class="w-12 h-12 bg-[#4A1C6B]/10 rounded-2xl flex items-center justify-center mb-6">
                         <i class="fa-solid fa-dog text-3xl text-[#4A1C6B]"></i>
                     </div>
@@ -234,32 +236,32 @@
         </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-6 py-16">
+    <section class="max-w-6xl mx-auto px-6 py-16 ncr-reveal">
         <div class="text-center mb-10">
             <div class="text-[#C62828] text-sm font-semibold tracking-widest mb-2">IN THE FIELD</div>
             <h2 class="text-5xl tracking-tighter text-[#4A1C6B] font-semibold">The team at work</h2>
         </div>
         <div class="grid md:grid-cols-2 gap-8 items-start">
-            <figure>
-                <img loading="lazy" src="/volunteer-briefing.jpg" alt="Aerial view of Noodle’s Canine Rescue volunteers gathered beside the team van." class="w-full h-auto rounded-3xl" width="1600" height="1200">
+            <figure class="ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/volunteer-briefing.jpg" alt="Aerial view of Noodle’s Canine Rescue volunteers gathered beside the team van." class="w-full h-auto ncr-parallax-img" width="1600" height="1200"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
-            <figure>
-                <img loading="lazy" src="/dog-handler-stream.jpg" alt="A Noodle’s Canine Rescue dog handler walking a rocky stream." class="w-full h-auto rounded-3xl" width="1200" height="1600">
+            <figure class="ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/dog-handler-stream.jpg" alt="A Noodle’s Canine Rescue dog handler walking a rocky stream." class="w-full h-auto ncr-parallax-img" width="1200" height="1600"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
-            <figure>
-                <img loading="lazy" src="/royal-show-stand.jpg" alt="The Noodle’s Canine Rescue stand at the Royal Manx Agricultural Show." class="w-full h-auto rounded-3xl" width="900" height="1600">
+            <figure class="ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/royal-show-stand.jpg" alt="The Noodle’s Canine Rescue stand at the Royal Manx Agricultural Show." class="w-full h-auto ncr-parallax-img" width="900" height="1600"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
-            <figure>
-                <img loading="lazy" src="/first-aid-training.jpg" alt="A volunteer practises canine first aid on a training model while Noodle watches." class="w-full h-auto rounded-3xl" width="910" height="900">
+            <figure class="ncr-reveal">
+                <div class="ncr-parallax-wrap"><img loading="lazy" src="/first-aid-training.jpg" alt="A volunteer practises canine first aid on a training model while Noodle watches." class="w-full h-auto ncr-parallax-img" width="910" height="900"></div>
                 <figcaption class="mt-3 text-sm text-gray-500">Photo credit: NCR</figcaption>
             </figure>
         </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-6 py-16">
+    <section class="max-w-6xl mx-auto px-6 py-16 ncr-reveal">
         <div class="flex items-end justify-between mb-8">
             <div>
                 <div class="text-[#C62828] text-sm font-semibold tracking-widest">NEWS &amp; UPDATES</div>
@@ -269,7 +271,7 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-            <a href="/news" class="block border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B] transition-colors">
+            <a href="/news" class="ncr-card block bg-white border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B]">
                 <div class="flex items-center gap-x-3 mb-4">
                     <span class="px-3 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">SEARCH</span>
                     <span class="text-xs text-gray-500">October 2026</span>
@@ -278,7 +280,7 @@
                 <p class="text-sm text-gray-600">Suzie went missing in Ramsey during the storm. Flyers, thermal binoculars and 4G cameras were used because the drone could not fly. A resident recognised her from the appeals and she is home.</p>
             </a>
 
-            <a href="/news" class="block border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B] transition-colors">
+            <a href="/news" class="ncr-card block bg-white border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B]">
                 <div class="flex items-center gap-x-3 mb-4">
                     <span class="px-3 py-0.5 bg-sky-100 text-sky-800 rounded-full text-xs font-semibold">ADVICE</span>
                     <span class="text-xs text-gray-500">30 October 2026</span>
@@ -287,7 +289,7 @@
                 <p class="text-sm text-gray-600">Keep dogs inside, secured and safe. Douglas’s display is now 26 November, and Ramsey’s is 21 November at Mooragh Park. Laxey and Glen Mona are on 7 November.</p>
             </a>
 
-            <a href="/news" class="block border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B] transition-colors">
+            <a href="/news" class="ncr-card block bg-white border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B]">
                 <div class="flex items-center gap-x-3 mb-4">
                     <span class="px-3 py-0.5 bg-sky-100 text-sky-800 rounded-full text-xs font-semibold">COMMUNITY</span>
                     <span class="text-xs text-gray-500">7–8 August 2026</span>
@@ -296,7 +298,7 @@
                 <p class="text-sm text-gray-600">We were at Knockaloe Farm for both days, with the thermal drone and handheld kit on display and canine first aid information for visitors.</p>
             </a>
 
-            <a href="/news" class="block border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B] transition-colors">
+            <a href="/news" class="ncr-card block bg-white border border-gray-200 rounded-3xl p-6 hover:border-[#4A1C6B]">
                 <div class="flex items-center gap-x-3 mb-4">
                     <span class="px-3 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">SEARCH</span>
                     <span class="text-xs text-gray-500">31 May 2026</span>
@@ -307,23 +309,82 @@
         </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-6 pb-16">
-        <div class="bg-[#F8F5F2] rounded-3xl p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
+    <section id="fundraiser" class="max-w-6xl mx-auto px-6 pb-16 ncr-reveal">
+        <div class="bg-[#F8F5F2] border border-[#4A1C6B]/10 rounded-3xl p-8 md:p-12 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7">
                 <div class="text-[#C62828] text-sm font-semibold tracking-widest mb-2">SUPPORT OUR WORK</div>
-                <h2 class="text-4xl tracking-tighter text-[#4A1C6B] font-semibold mb-3">Equipment &amp; Capability Growth</h2>
-                <p class="text-gray-600 max-w-md">Professional thermal drone now operational, supported by community fundraising, plus 4G wildlife cameras and safety equipment. We are now fundraising for a weatherproof DJI Matrice 5T and ancillaries, with a target of about £10,000 (£10k), to allow for more deployments.</p>
+                <h2 class="text-4xl tracking-tighter text-[#4A1C6B] font-semibold mb-4">Equipment &amp; Capability Growth</h2>
+                <p class="text-gray-600 max-w-xl leading-relaxed mb-6">Professional thermal drone now operational, supported by community fundraising, plus 4G wildlife cameras and safety equipment. We are now fundraising for a weatherproof DJI Matrice 5T and ancillaries, with a target of about £10,000 (£10k), to allow for more deployments.</p>
+
+                <div class="inline-flex items-center gap-x-2.5 bg-white border border-[#4A1C6B]/15 rounded-2xl px-4 py-2.5 text-sm text-[#1A1A2E] mb-7">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#E59A4B] shrink-0" aria-hidden="true"></span>
+                    <span><strong class="text-[#4A1C6B]">Target: about £10,000</strong> for a weatherproof DJI Matrice 5T &amp; ancillaries</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <a href="https://www.gofundme.com/f/thermal-drone-for-isle-of-man-pet-rescue" target="_blank" rel="noopener noreferrer"
+                       class="ncr-btn-donate inline-flex items-center justify-center px-8 py-4 bg-[#C62828] hover:bg-[#a81f1f] text-white font-semibold rounded-3xl text-base sm:text-lg">
+                        Donate on GoFundMe
+                    </a>
+                    <a href="mailto:noodlescaninerescue@gmail.com?subject=Support%20Noodle%27s%20Canine%20Rescue"
+                       class="inline-flex items-center justify-center px-7 py-4 border border-[#4A1C6B]/30 hover:border-[#4A1C6B] text-[#4A1C6B] font-semibold rounded-3xl text-base sm:text-lg transition-colors">
+                        Contact Us to Support
+                    </a>
+                </div>
             </div>
-            <div>
-                <a href="mailto:noodlescaninerescue@gmail.com?subject=Support%20Noodle%27s%20Canine%20Rescue"
-                   class="inline-flex items-center justify-center px-8 py-4 bg-[#C62828] hover:bg-[#a81f1f] text-white font-semibold rounded-3xl text-lg transition-all">
-                    Contact Us to Support
-                </a>
+
+            <div class="lg:col-span-5">
+                <div class="ncr-thermal-stage p-7 sm:p-8 text-white">
+                    <div class="ncr-thermal-glow" aria-hidden="true"></div>
+                    <div class="ncr-thermal-sweep" aria-hidden="true"></div>
+
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="text-[11px] font-semibold tracking-[1.6px] uppercase text-[#F8E3B4]/90 mb-4">
+                            Thermal Search Appeal
+                        </div>
+
+                        <svg viewBox="0 0 260 130" class="w-full max-w-[240px] h-auto drop-shadow-md my-2" role="img" aria-label="Thermal search drone silhouette over warm heat signature glow">
+                            <defs>
+                                <linearGradient id="ncrDroneWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF5D6" />
+                                    <stop offset="55%" stop-color="#F5C47A" />
+                                    <stop offset="100%" stop-color="#E57A4B" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Subtle ground contour lines -->
+                            <path d="M18 112 Q85 96 130 105 T242 108" fill="none" stroke="#F8E3B4" stroke-opacity="0.26" stroke-width="1.5" />
+                            <path d="M36 122 Q105 110 155 117 T232 119" fill="none" stroke="#F8E3B4" stroke-opacity="0.16" stroke-width="1.2" />
+                            <!-- Rotor arcs -->
+                            <ellipse cx="44" cy="40" rx="28" ry="5" fill="#F8E3B4" fill-opacity="0.28" />
+                            <ellipse cx="216" cy="40" rx="28" ry="5" fill="#F8E3B4" fill-opacity="0.28" />
+                            <ellipse cx="82" cy="30" rx="22" ry="4" fill="#F8E3B4" fill-opacity="0.22" />
+                            <ellipse cx="178" cy="30" rx="22" ry="4" fill="#F8E3B4" fill-opacity="0.22" />
+                            <!-- Arms -->
+                            <path d="M44 42 L106 58 M216 42 L154 58 M82 32 L114 54 M178 32 L146 54" stroke="url(#ncrDroneWarm)" stroke-width="4.5" stroke-linecap="round" />
+                            <!-- Central aircraft body -->
+                            <rect x="98" y="49" width="64" height="19" rx="8" fill="#1A1A2E" stroke="url(#ncrDroneWarm)" stroke-width="2.2" />
+                            <!-- Thermal gimbal pod -->
+                            <circle cx="130" cy="76" r="10" fill="#1A1A2E" stroke="#F8E3B4" stroke-width="2" />
+                            <circle cx="130" cy="76" r="4" fill="#F5C47A" />
+                            <!-- Landing skids -->
+                            <path d="M106 68 L98 92 M154 68 L162 92 M88 92 L110 92 M150 92 L172 92" stroke="#F8E3B4" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+
+                        <div class="mt-4 text-sm font-semibold text-white">DJI Matrice 5T &amp; Ancillaries</div>
+                        <div class="mt-1 text-xs text-white/75">All-weather thermal imaging for searches at dusk and night</div>
+
+                        <div class="mt-5 w-full pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-white/75">
+                            <span>Cooler terrain</span>
+                            <span class="h-1.5 flex-1 mx-3 rounded-full" style="background: linear-gradient(90deg, #4A1C6B 0%, #C62828 52%, #E59A4B 82%, #FCE4A8 100%);" aria-hidden="true"></span>
+                            <span>Heat signature</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="get-involved" class="bg-[#4A1C6B] text-white py-20">
+    <section id="get-involved" class="bg-[#4A1C6B] text-white py-20 ncr-reveal">
         <div class="max-w-5xl mx-auto px-6 text-center">
             <div class="max-w-2xl mx-auto">
                 <div class="text-[#C62828] font-semibold tracking-widest text-sm mb-3">GET INVOLVED</div>
@@ -410,5 +471,6 @@
             </div>
         </div>
     </footer>
+    <script defer src="/cinematic.js"></script>
 </body>
 </html>

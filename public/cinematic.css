@@ -1,0 +1,268 @@
+/* Noodle's Canine Rescue IOM - Cinematic layer (warm, light, accessible) */
+
+:root {
+  --ncr-purple: #4A1C6B;
+  --ncr-plum: #241038;
+  --ncr-red: #C62828;
+  --ncr-cream: #F8F5F2;
+  --ncr-dark: #1A1A2E;
+  --ncr-amber: #E59A4B;
+}
+
+/* Sticky nav with soft glass depth */
+.ncr-nav {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(74, 28, 107, 0.08);
+}
+
+.nav-link {
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--ncr-red);
+}
+
+/* Soft glow on primary Report and Donate CTAs */
+.ncr-btn-report {
+  box-shadow:
+    0 10px 28px -6px rgba(198, 40, 40, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.ncr-btn-report:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 34px -6px rgba(198, 40, 40, 0.65),
+    0 0 22px -2px rgba(229, 154, 75, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+
+.ncr-btn-donate {
+  box-shadow:
+    0 10px 28px -6px rgba(229, 154, 75, 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.ncr-btn-donate:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 34px -6px rgba(229, 154, 75, 0.58),
+    0 0 22px -4px rgba(245, 199, 132, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* Home Hero - 3D WebGL stage + instant static poster */
+.ncr-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #241038;
+  background-image: radial-gradient(ellipse 90% 70% at 75% 75%, rgba(229, 154, 75, 0.28), transparent 62%),
+    linear-gradient(155deg, #1E0F30 0%, #3A1958 55%, #241038 100%);
+}
+
+.ncr-hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  transition: opacity 0.8s ease;
+}
+
+.ncr-hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.ncr-hero-canvas-wrap.is-ready {
+  opacity: 1;
+}
+
+.ncr-hero-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ncr-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(102deg, rgba(22, 12, 36, 0.84) 0%, rgba(44, 18, 66, 0.60) 46%, rgba(26, 14, 40, 0.26) 100%),
+    linear-gradient(180deg, rgba(22, 12, 36, 0.24) 0%, rgba(22, 12, 36, 0.0) 35%, rgba(26, 26, 46, 0.56) 100%);
+}
+
+.ncr-hero-content {
+  position: relative;
+  z-index: 4;
+}
+
+.ncr-motion-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(26, 26, 46, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ncr-motion-toggle:hover {
+  background: rgba(26, 26, 46, 0.78);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Subpage cinematic dusk header band */
+.ncr-page-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 110% at 88% 100%, rgba(229, 154, 75, 0.26), transparent 60%),
+    radial-gradient(ellipse 55% 80% at 15% 0%, rgba(198, 40, 40, 0.14), transparent 55%),
+    linear-gradient(135deg, #210F34 0%, #4A1C6B 56%, #2F1548 100%);
+}
+
+/* CSS-only scroll fade-up (progressive: visible without JS) */
+.ncr-js .ncr-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ncr-js .ncr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle 2.5D parallax frame for real NCR photos */
+.ncr-parallax-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 40px -24px rgba(26, 26, 46, 0.38);
+}
+
+.ncr-parallax-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translate3d(0, var(--px-y, 0px), 0) scale(1.05);
+  transition: transform 0.16s ease-out;
+}
+
+/* Elevated warm cards */
+.ncr-card {
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.ncr-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -22px rgba(74, 28, 107, 0.28);
+}
+
+/* Matrice 5T Fundraiser - Thermal heat-reveal visual */
+.ncr-thermal-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 85% 85% at 50% 62%, rgba(245, 199, 132, 0.28) 0%, rgba(198, 40, 40, 0.34) 36%, rgba(74, 28, 107, 0.65) 68%, #1A1A2E 100%);
+  box-shadow: 0 20px 44px -20px rgba(26, 26, 46, 0.55);
+}
+
+.ncr-thermal-glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(252, 224, 155, 0.62) 0%, rgba(229, 128, 56, 0.44) 24%, rgba(198, 40, 40, 0.30) 46%, rgba(74, 28, 107, 0.0) 70%);
+  animation: ncrThermalBreathe 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ncr-thermal-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 199, 132, 0.16) 48%,
+    rgba(255, 240, 200, 0.24) 52%,
+    transparent 78%
+  );
+  transform: translateX(-60%);
+  animation: ncrThermalSweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ncrThermalBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes ncrThermalSweep {
+  0%, 100% {
+    transform: translateX(-55%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(55%);
+    opacity: 0.85;
+  }
+}
+
+/* Reduced motion: keep everything calm and static */
+@media (prefers-reduced-motion: reduce) {
+  .ncr-js .ncr-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ncr-parallax-img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ncr-thermal-glow,
+  .ncr-thermal-sweep {
+    animation: none !important;
+  }
+
+  .ncr-card:hover,
+  .ncr-btn-report:hover,
+  .ncr-btn-donate:hover {
+    transform: none !important;
+  }
+}
