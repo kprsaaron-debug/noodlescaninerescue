@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/css/add-walk-3d.css">
     <link rel="stylesheet" href="/css/add-walk.css">
     <style>
         .nav-link { transition: color 0.2s ease; }
@@ -123,12 +123,19 @@
                 <section class="mt-5 bg-white rounded-3xl border border-gray-200 p-4 sm:p-6" aria-labelledby="map-heading">
                     <h2 id="map-heading" class="text-xl sm:text-2xl font-semibold text-[#4A1C6B]">1. Tap the zones you walked</h2>
                     <p class="mt-1 text-sm text-gray-600">Tap a zone on the map to select it. Tap it again to unselect it. You can pick more than one.</p>
-                    <div class="mt-4 relative rounded-2xl overflow-hidden border border-gray-200">
+                    <div class="mt-4 flex flex-wrap items-center gap-2" id="map-controls" hidden>
+                        <button type="button" id="map-skip" class="map3d-btn map3d-btn-skip" hidden>Skip flyover</button>
+                        <button type="button" id="map-replay" class="map3d-btn">Replay flyover</button>
+                        <button type="button" id="map-mode" class="map3d-btn" aria-pressed="true">View in 2D</button>
+                    </div>
+                    <div class="mt-3 relative rounded-2xl overflow-hidden border border-gray-200" id="map-frame">
                         <div id="walk-map" role="application" aria-label="Map of the search area divided into zones. Tap a zone to select it."></div>
                         <p id="map-loading" class="absolute inset-0 flex items-center justify-center text-sm text-gray-500 bg-[#F8F5F2]">Loading the map...</p>
                     </div>
+                    <p id="map-mode-note" class="mt-2 text-xs text-gray-500" aria-live="polite"></p>
                     <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-600">
                         <span class="inline-flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border-2 border-[#4A1C6B] bg-[#4A1C6B]/10"></span>Not selected</span>
+                        <span class="inline-flex items-center gap-2" id="legend-area" hidden><span class="legend-area-swatch inline-block w-5 h-2"></span>Search area</span>
                         <span class="inline-flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border-2 border-[#C62828] bg-[#C62828]/50"></span>Selected</span>
                     </div>
                     <p id="zone-summary" class="mt-3 text-sm font-medium text-[#1A1A2E]" aria-live="polite">No zones selected yet.</p>
@@ -209,7 +216,7 @@
         </div>
     </footer>
 
-    <script src="/vendor/leaflet/leaflet.js" defer></script>
     <script src="/js/add-walk.js" defer></script>
+    <script src="/js/add-walk-3d.js" defer></script>
 </body>
 </html>

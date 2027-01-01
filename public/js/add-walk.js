@@ -56,17 +56,63 @@
     selected: { color: '#C62828', weight: 3, opacity: 1,   fillColor: '#C62828', fillOpacity: 0.5 }
   };
 
-  function loadMap(search) {
-    var tries = 0;
-    (function waitForLeaflet() {
-      if (window.L) { drawMap(search); return; }
-      if (++tries > 100) { document.getElementById('map-loading').textContent = 'The map could not be loaded. Please reload the page.'; return; }
-      setTimeout(waitForLeaflet, 50);
-    })();
+  // Leaflet is only loaded when the 2D map is needed (the 3D view loads MapLibre instead).
+  var leafletPromise = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise(function (resolve, reject) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/vendor/leaflet/leaflet.css';
+      document.head.appendChild(css);
+      var js = document.createElement('script');
+      js.src = '/vendor/leaflet/leaflet.js';
+      js.onload = function () { window.L ? resolve() : reject(new Error('Leaflet missing')); };
+      js.onerror = function () { reject(new Error('Leaflet failed to load')); };
+      document.head.appendChild(js);
+    });
+    return leafletPromise;
   }
 
-  function drawMap(search) {
+  var zonesData = null;
+  var leafletMap = null;
+
+  function loadMap(search) {
     getJSON('/searches/' + encodeURIComponent(search.slug) + '/zones.geojson').then(function (zones) {
+      zonesData = zones;
+      // The 3D view (add-walk-3d.js) decides which map to show. Without it, use the 2D map.
+      if (window.NCRWalk3D && typeof window.NCRWalk3D.attach === 'function') {
+        window.NCRWalk3D.attach({
+          search: search,
+          zones: zones,
+          show2D: show2D,
+          toggle: toggle,
+          isSelected: function (zone) { return selected.indexOf(zone) >= 0; },
+          selectedZones: sortedZones
+        });
+        return;
+      }
+      show2D();
+    }).catch(mapFailed);
+  }
+
+  function mapFailed() {
+    document.getElementById('map-loading').textContent = 'The map could not be loaded. Please reload the page.';
+  }
+
+  // Draws the original flat Leaflet map. Safe to call again after the 3D view was shown.
+  function show2D() {
+    show(document.getElementById('map-loading'));
+    document.getElementById('map-loading').textContent = 'Loading the map...';
+    loadLeaflet().then(function () { drawMap(zonesData); }).catch(mapFailed);
+  }
+
+  function drawMap(zones) {
+    {
+      if (leafletMap) { leafletMap.remove(); leafletMap = null; }
+      layers = {};
+      labelMarkers = {};
       var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       var map = L.map('walk-map', {
         scrollWheelZoom: false,   // so scrolling the page does not zoom the map
@@ -110,22 +156,29 @@
       map.fitBounds(group.getBounds(), { padding: [12, 12] });
       map.setMaxBounds(group.getBounds().pad(0.5));
       hide(document.getElementById('map-loading'));
+      leafletMap = map;
+      // Re-apply any zones picked while the 3D view was showing.
+      selected.forEach(function (zone) { if (layers[zone]) paintLeaflet(zone, true); });
       window.__ncrWalkMap = { map: map, layers: layers };  // used for checks only
-    }).catch(function () {
-      document.getElementById('map-loading').textContent = 'The map could not be loaded. Please reload the page.';
-    });
+    }
   }
 
-  function toggle(zone) {
-    var i = selected.indexOf(zone);
-    var on = i < 0;
-    if (on) selected.push(zone); else selected.splice(i, 1);
+  function paintLeaflet(zone, on) {
     layers[zone].setStyle(on ? STYLE.selected : STYLE.normal);
     if (on) layers[zone].bringToFront();
     var el = layers[zone].getElement && layers[zone].getElement();
     if (el) el.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var lm = labelMarkers[zone].getElement && labelMarkers[zone].getElement();
+    var lm = labelMarkers[zone] && labelMarkers[zone].getElement && labelMarkers[zone].getElement();
     if (lm) lm.classList.toggle('zone-label-selected', on);
+  }
+
+  // Single source of truth for zone selection, shared by the 2D and 3D maps.
+  function toggle(zone) {
+    var i = selected.indexOf(zone);
+    var on = i < 0;
+    if (on) selected.push(zone); else selected.splice(i, 1);
+    if (leafletMap && layers[zone]) paintLeaflet(zone, on);
+    if (window.NCRWalk3D && typeof window.NCRWalk3D.paint === 'function') window.NCRWalk3D.paint(zone, on);
     updateSummary();
   }
 
